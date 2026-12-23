@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06080f" />
+  <meta name="description" content="Arcadia OS — Hub Web universal de Console Gaming (Steam Big Picture, Cloud Gaming, Arcade) e Smart TV (Streaming, TV ao Vivo, Loja de Apps) controlado por Gamepad e Controle Remoto." />
+  <title>Arcadia OS — Console Gaming &amp; Smart TV</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/arcadia-os-logo.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body data-theme="portal">
+
+  <!-- ===================== TOP CONSOLE STATUS BAR ===================== -->
+  <header id="topbar">
+    <button type="button" class="brand-lockup" data-focusable="true" onclick="ArcadiaApp.navigate('portal')">
+      <img src="/assets/icon.svg" alt="Arcadia OS" class="brand-logo-svg" />
+      <span class="brand-wordmark">ARCADIA OS</span>
+    </button>
+
+    <nav class="nav-tabs" aria-label="Navegação Principal">
+      <button type="button" class="nav-pill active" data-nav="portal" data-focusable="true" onclick="ArcadiaApp.navigate('portal')">
+        🔀 Dual Portal
+      </button>
+      <button type="button" class="nav-pill" data-nav="games" data-focusable="true" onclick="ArcadiaApp.navigate('games')">
+        🎮 Jogos
+      </button>
+      <button type="button" class="nav-pill" data-nav="tv" data-focusable="true" onclick="ArcadiaApp.navigate('tv')">
+        📺 Smart TV
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button type="button" id="btn-install-pwa" class="pwa-btn" data-focusable="true" hidden>
+        ⬇ Instalar App
+      </button>
+      <div id="gamepad-status" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="gamepad-status-text">Controle / Teclado</span>
+      </div>
+      <button type="button" class="icon-btn" data-focusable="true" title="Loja de Aplicativos Arcadia" onclick="ArcadiaApp.openStoreModal('all')">
+        🏪 Loja
+      </button>
+      <button type="button" id="btn-sound" class="icon-btn" data-focusable="true" title="Alternar Sons" onclick="ArcadiaApp.toggleSound()">
+        🔊
+      </button>
+      <button type="button" class="icon-btn" data-focusable="true" title="Tela Cheia (F)" onclick="ArcadiaApp.toggleFullscreen()">
+        ⛶
+      </button>
+      <span id="live-clock" class="clock-text">--:--</span>
+    </div>
+  </header>
+
+  <!-- ================ VIEW 1: SPLIT-SCREEN DUAL PORTAL ================ -->
+  <main id="view-portal" class="view-section active">
+    <div class="portal-hero">
+      <div class="portal-kicker">CONSOLE GAMING • SMART TV HUB</div>
+      <h1 class="portal-headline">Escolha como deseja iniciar sua sessão</h1>
+    </div>
+
+    <div class="dual-portal-grid">
+      <!-- LADO ESQUERDO: JOGOS -->
+      <button
+        type="button"
+        class="portal-card portal-card-games"
+        data-focusable="true"
+        data-default-focus="true"
+        onclick="ArcadiaApp.navigate('games')"
+      >
+        <div>
+          <div class="portal-emblem" style="margin-inline: auto;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="12" x2="10" y2="12"></line>
+              <line x1="8" y1="10" x2="8" y2="14"></line>
+              <line x1="15" y1="11" x2="15.01" y2="11"></line>
+              <line x1="18" y1="13" x2="18.01" y2="13"></line>
+              <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.104-.015.156l-1.3 8.35A4 4 0 0 0 5.34 21.64l2.12-1.41a2 2 0 0 1 1.11-.34h6.86a2 2 0 0 1 1.11.34l2.12 1.41a4 4 0 0 0 3.953-4.544l-1.3-8.35A4 4 0 0 0 17.32 5z"></path>
+            </svg>
+          </div>
+          <h2 class="portal-title">JOGOS</h2>
+          <p class="portal-sub">Modo Console de Sala &amp; Cloud Gaming</p>
+          <div class="portal-chips">
+            <span class="chip">Steam Big Picture</span>
+            <span class="chip">Xbox Cloud Gaming</span>
+            <span class="chip">GeForce NOW</span>
+            <span class="chip">Emuladores &amp; Arcade</span>
+          </div>
+        </div>
+        <span class="portal-cta">Entrar no Modo Jogos</span>
+      </button>
+
+      <!-- LADO DIREITO: SMART TV -->
+      <button
+        type="button"
+        class="portal-card portal-card-tv"
+        data-focusable="true"
+        onclick="ArcadiaApp.navigate('tv')"
+      >
+        <div>
+          <div class="portal-emblem" style="margin-inline: auto;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="13" rx="2" ry="2"></rect>
+              <polyline points="17 2 12 7 7 2"></polyline>
+            </svg>
+          </div>
+          <h2 class="portal-title">SMART TV</h2>
+          <p class="portal-sub">Central de Streaming, Canais Ao Vivo &amp; Loja</p>
+          <div class="portal-chips">
+            <span class="chip">YouTube TV</span>
+            <span class="chip">Netflix • Prime • Max</span>
+            <span class="chip">Pluto TV Grátis</span>
+            <span class="chip">Loja de Apps Arcadia</span>
+          </div>
+        </div>
+        <span class="portal-cta">Entrar na Smart TV</span>
+      </button>
+    </div>
+
+    <div class="portal-quick-bar">
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.quickLaunchSteam()">
+        🚀 Abrir Steam Big Picture Direto
+      </button>
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openPlayerModal()">
+        🎬 Arcadia Cinema Player (Local / YouTube)
+      </button>
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openArcadeModal()">
+        🕹️ Testar Controle no Neon Pong
+      </button>
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openStoreModal('all')">
+        🏪 Loja de Aplicativos
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: CONSOLE GAMES HUB =================== -->
+  <section id="view-games" class="view-section">
+    <div class="hub-banner hub-banner-games">
+      <div class="hub-banner-info">
+        <h2>🎮 Arcadia Console Mode</h2>
+        <p>Inicie sua biblioteca local no Steam Big Picture, jogue títulos AAA na nuvem ou divirta-se nos emuladores Web.</p>
+      </div>
+      <div class="hub-banner-actions">
+        <button type="button" class="btn-primary-glow" data-focusable="true" onclick="ArcadiaApp.quickLaunchSteam()">
+          ▶ Iniciar Steam Big Picture
+        </button>
+        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openArcadeModal()">
+          🕹️ Neon Pong Integrado
+        </button>
+        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openStoreModal('games')">
+          🏪 Loja de Jogos
+        </button>
+      </div>
+    </div>
+
+    <div id="games-rows"></div>
+  </section>
+
+  <!-- ====================== VIEW 3: SMART TV HUB ====================== -->
+  <section id="view-tv" class="view-section">
+    <div class="hub-banner hub-banner-tv">
+      <div class="hub-banner-info">
+        <h2>📺 Arcadia Smart TV</h2>
+        <p>Seus serviços de streaming, canais de TV ao vivo gratuitos, player de mídia local e loja de aplicativos.</p>
+      </div>
+      <div class="hub-banner-actions">
+        <button type="button" class="btn-purple-glow" data-focusable="true" onclick="ArcadiaApp.openStoreModal('tv')">
+          🏪 Loja de Aplicativos TV
+        </button>
+        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openPlayerModal()">
+          🎬 Player Local / Stream
+        </button>
+      </div>
+    </div>
+
+    <div id="tv-rows"></div>
+  </section>
+
+  <!-- ================== BOTTOM CONTROLLER / REMOTE HUD ================ -->
+  <footer class="hud-footer">
+    <div class="hud-bar">
+      <span><kbd class="keycap">◄ ► ▲ ▼</kbd> Navegar</span>
+      <span><kbd class="keycap">A</kbd> / <kbd class="keycap">OK</kbd> Abrir</span>
+      <span><kbd class="keycap">B</kbd> / <kbd class="keycap">ESC</kbd> Voltar</span>
+      <span><kbd class="keycap">X</kbd> Loja de Apps</span>
+      <span><kbd class="keycap">Y</kbd> / <kbd class="keycap">F</kbd> Tela Cheia</span>
+      <span><kbd class="keycap">LB / RB</kbd> Alternar Jogos ⇄ TV</span>
+    </div>
+  </footer>
+
+  <!-- =================== MODAL 1: ARCADIA APP STORE =================== -->
+  <div id="modal-store" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="store-modal-title">🏪 Loja de Aplicativos Arcadia</h2>
+        <button type="button" class="modal-close-btn" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
+          ✕ Fechar (ESC / B)
+        </button>
+      </div>
+      <div id="store-tabs" class="store-tabs">
+        <button type="button" class="store-tab-btn active" data-filter="all" data-default-focus="true" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('all')">
+          Todos do Catálogo
+        </button>
+        <button type="button" class="store-tab-btn" data-filter="tv" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('tv')">
+          📺 Smart TV &amp; Canais
+        </button>
+        <button type="button" class="store-tab-btn" data-filter="games" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('games')">
+          🎮 Jogos &amp; Cloud
+        </button>
+        <button type="button" class="store-tab-btn" data-filter="custom" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('custom')">
+          ➕ Adicionar App Próprio
+        </button>
+      </div>
+      <div id="store-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: ARCADIA CINEMA PLAYER ================= -->
+  <div id="modal-player" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="player-modal-title">🎬 <span id="player-now-playing">Arcadia Cinema Player</span></h2>
+        <button type="button" class="modal-close-btn" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
+          ✕ Fechar (ESC / B)
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="player-toolbar">
+          <button type="button" class="btn-secondary-glass" data-default-focus="true" data-focusable="true" data-yt-preset="jfKfPfyJRdk">
+            🎵 Lofi Girl 24/7
+          </button>
+          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="21X5lGlDOfg">
+            🛰️ NASA TV Live
+          </button>
+          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="LXb3EKWsInQ">
+            🌿 Demo 4K HDR Nature
+          </button>
+          <button type="button" id="player-file-btn" class="btn-purple-glow" data-focusable="true">
+            📂 Abrir Vídeo do PC (.mp4/.mkv)
+          </button>
+          <input type="file" id="player-file-input" accept="video/*" hidden />
+        </div>
+        <form id="player-url-form" class="player-url-form" style="margin-bottom: 1rem;">
+          <input type="text" id="player-url-input" data-focusable="true" placeholder="Cole um link do YouTube ou URL direta de vídeo (.mp4 / .webm)..." />
+          <button type="submit" class="btn-primary-glow" data-focusable="true">▶ Reproduzir</button>
+        </form>
+        <div id="player-stage" class="player-stage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: BUILT-IN NEON ARCADE ================== -->
+  <div id="modal-arcade" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="arcade-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="arcade-modal-title">🕹️ Arcadia Neon Pong — Teste de Gamepad 60fps</h2>
+        <button type="button" class="modal-close-btn" data-default-focus="true" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
+          ✕ Sair do Jogo (ESC / B)
+        </button>
+      </div>
+      <div class="modal-body arcade-canvas-wrap">
+        <canvas id="arcade-canvas" width="960" height="540"></canvas>
+        <p style="font-size: 0.85rem; color: #94a3b8;">
+          Use o <strong>Analógico / D-Pad do Controle</strong>, as setas <strong>▲ / ▼</strong> do teclado/controle remoto ou o <strong>Mouse</strong> para controlar a barra azul.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== GLOBAL TOAST HUD ======================== -->
+  <div id="arcadia-toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/audio.js"></script>
+  <script src="/js/catalog.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/input.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

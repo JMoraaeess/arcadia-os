@@ -1,0 +1,27 @@
+{
+  "name": "Arcadia OS — Console Gaming & Smart TV",
+  "short_name": "Arcadia OS",
+  "description": "Hub universal de Console Gaming (Steam Big Picture, Cloud Gaming, Arcade) e Smart TV (Streaming, TV ao Vivo, Loja de Apps Web) controlado por Gamepad e Controle Remoto.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#07090f",
+  "theme_color": "#07090f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/arcadia-os-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
