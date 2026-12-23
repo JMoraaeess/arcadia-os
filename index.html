@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06080f" />
-  <meta name="description" content="Arcadia OS — Hub Web universal de Console Gaming (Steam Big Picture, Cloud Gaming, Arcade) e Smart TV (Streaming, TV ao Vivo, Loja de Apps) controlado por Gamepad e Controle Remoto." />
-  <title>Arcadia OS — Console Gaming &amp; Smart TV</title>
+  <meta name="description" content="Arcadia OS — Console Gaming (Steam Big Picture, Cloud Gaming) e Smart TV com Aplicativos Android Nativos (WSA / ADB) no Windows." />
+  <title>Arcadia OS — Console Gaming &amp; Native Android TV</title>
   <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
   <link rel="apple-touch-icon" href="/assets/arcadia-os-logo.jpg" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -28,7 +28,7 @@
         🎮 Jogos
       </button>
       <button type="button" class="nav-pill" data-nav="tv" data-focusable="true" onclick="ArcadiaApp.navigate('tv')">
-        📺 Smart TV
+        📺 Smart TV (Android)
       </button>
     </nav>
 
@@ -36,11 +36,15 @@
       <button type="button" id="btn-install-pwa" class="pwa-btn" data-focusable="true" hidden>
         ⬇ Instalar App
       </button>
+      <button type="button" id="android-bridge-btn" class="status-pill bridge-btn" data-focusable="true" onclick="ArcadiaApp.openAndroidModal()">
+        <span class="status-dot"></span>
+        <span id="android-bridge-text">Ativar Android Nativo</span>
+      </button>
       <div id="gamepad-status" class="status-pill">
         <span class="status-dot"></span>
         <span id="gamepad-status-text">Controle / Teclado</span>
       </div>
-      <button type="button" class="icon-btn" data-focusable="true" title="Loja de Aplicativos Arcadia" onclick="ArcadiaApp.openStoreModal('all')">
+      <button type="button" class="icon-btn" data-focusable="true" title="Gerenciador e Loja de APKs" onclick="ArcadiaApp.openStoreModal('all')">
         🏪 Loja
       </button>
       <button type="button" id="btn-sound" class="icon-btn" data-focusable="true" title="Alternar Sons" onclick="ArcadiaApp.toggleSound()">
@@ -56,7 +60,7 @@
   <!-- ================ VIEW 1: SPLIT-SCREEN DUAL PORTAL ================ -->
   <main id="view-portal" class="view-section active">
     <div class="portal-hero">
-      <div class="portal-kicker">CONSOLE GAMING • SMART TV HUB</div>
+      <div class="portal-kicker">PC CONSOLE GAMING • NATIVE ANDROID TV RUNTIME</div>
       <h1 class="portal-headline">Escolha como deseja iniciar sua sessão</h1>
     </div>
 
@@ -85,13 +89,13 @@
             <span class="chip">Steam Big Picture</span>
             <span class="chip">Xbox Cloud Gaming</span>
             <span class="chip">GeForce NOW</span>
-            <span class="chip">Emuladores &amp; Arcade</span>
+            <span class="chip">RetroArch APK</span>
           </div>
         </div>
         <span class="portal-cta">Entrar no Modo Jogos</span>
       </button>
 
-      <!-- LADO DIREITO: SMART TV -->
+      <!-- LADO DIREITO: SMART TV ANDROID NATIVO -->
       <button
         type="button"
         class="portal-card portal-card-tv"
@@ -106,12 +110,12 @@
             </svg>
           </div>
           <h2 class="portal-title">SMART TV</h2>
-          <p class="portal-sub">Central de Streaming, Canais Ao Vivo &amp; Loja</p>
+          <p class="portal-sub">Aplicativos Android Nativos (.APK) no Windows</p>
           <div class="portal-chips">
-            <span class="chip">YouTube TV</span>
-            <span class="chip">Netflix • Prime • Max</span>
-            <span class="chip">Pluto TV Grátis</span>
-            <span class="chip">Loja de Apps Arcadia</span>
+            <span class="chip">Google Play Store</span>
+            <span class="chip">SmartTube 4K APK</span>
+            <span class="chip">Netflix • Prime • Max APK</span>
+            <span class="chip">Zero Navegador / Sites</span>
           </div>
         </div>
         <span class="portal-cta">Entrar na Smart TV</span>
@@ -120,16 +124,16 @@
 
     <div class="portal-quick-bar">
       <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.quickLaunchSteam()">
-        🚀 Abrir Steam Big Picture Direto
+        🚀 Steam Big Picture Direto
       </button>
-      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openPlayerModal()">
-        🎬 Arcadia Cinema Player (Local / YouTube)
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openAndroidModal()">
+        🤖 Configurar Motor Android (WSA / ADB)
+      </button>
+      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.quickOpenPlayStore()">
+        🏪 Google Play Store Nativa
       </button>
       <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openArcadeModal()">
         🕹️ Testar Controle no Neon Pong
-      </button>
-      <button type="button" class="quick-pill-btn" data-focusable="true" onclick="ArcadiaApp.openStoreModal('all')">
-        🏪 Loja de Aplicativos
       </button>
     </div>
   </main>
@@ -139,7 +143,7 @@
     <div class="hub-banner hub-banner-games">
       <div class="hub-banner-info">
         <h2>🎮 Arcadia Console Mode</h2>
-        <p>Inicie sua biblioteca local no Steam Big Picture, jogue títulos AAA na nuvem ou divirta-se nos emuladores Web.</p>
+        <p>Inicie sua biblioteca local no Steam Big Picture, jogue títulos AAA na nuvem ou emuladores nativos.</p>
       </div>
       <div class="hub-banner-actions">
         <button type="button" class="btn-primary-glow" data-focusable="true" onclick="ArcadiaApp.quickLaunchSteam()">
@@ -149,7 +153,7 @@
           🕹️ Neon Pong Integrado
         </button>
         <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openStoreModal('games')">
-          🏪 Loja de Jogos
+          🏪 Gerenciar Jogos
         </button>
       </div>
     </div>
@@ -157,19 +161,22 @@
     <div id="games-rows"></div>
   </section>
 
-  <!-- ====================== VIEW 3: SMART TV HUB ====================== -->
+  <!-- ================ VIEW 3: NATIVE ANDROID SMART TV HUB ============= -->
   <section id="view-tv" class="view-section">
     <div class="hub-banner hub-banner-tv">
       <div class="hub-banner-info">
-        <h2>📺 Arcadia Smart TV</h2>
-        <p>Seus serviços de streaming, canais de TV ao vivo gratuitos, player de mídia local e loja de aplicativos.</p>
+        <h2>📺 Arcadia Smart TV — Android Nativo</h2>
+        <p>Todos os aplicativos abaixo abrem como APKs reais do Android direto no Windows (via WSA / ADB), sem redirecionar para sites.</p>
       </div>
       <div class="hub-banner-actions">
-        <button type="button" class="btn-purple-glow" data-focusable="true" onclick="ArcadiaApp.openStoreModal('tv')">
-          🏪 Loja de Aplicativos TV
+        <button type="button" class="btn-purple-glow" data-focusable="true" onclick="ArcadiaApp.quickOpenPlayStore()">
+          🏪 Google Play Store Nativa
         </button>
-        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openPlayerModal()">
-          🎬 Player Local / Stream
+        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openAndroidModal()">
+          📦 Instalar .APK / Status ADB
+        </button>
+        <button type="button" class="btn-secondary-glass" data-focusable="true" onclick="ArcadiaApp.openStoreModal('tv')">
+          ➕ Catálogo TV
         </button>
       </div>
     </div>
@@ -181,7 +188,7 @@
   <footer class="hud-footer">
     <div class="hud-bar">
       <span><kbd class="keycap">◄ ► ▲ ▼</kbd> Navegar</span>
-      <span><kbd class="keycap">A</kbd> / <kbd class="keycap">OK</kbd> Abrir</span>
+      <span><kbd class="keycap">A</kbd> / <kbd class="keycap">OK</kbd> Abrir APK</span>
       <span><kbd class="keycap">B</kbd> / <kbd class="keycap">ESC</kbd> Voltar</span>
       <span><kbd class="keycap">X</kbd> Loja de Apps</span>
       <span><kbd class="keycap">Y</kbd> / <kbd class="keycap">F</kbd> Tela Cheia</span>
@@ -189,11 +196,24 @@
     </div>
   </footer>
 
+  <!-- ============ MODAL 0: NATIVE ANDROID ENGINE (WSA / ADB) ========== -->
+  <div id="modal-android" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="android-modal-title">🤖 Motor Android TV Nativo para Windows (WSA + ADB)</h2>
+        <button type="button" class="modal-close-btn" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
+          ✕ Fechar (ESC / B)
+        </button>
+      </div>
+      <div id="android-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
   <!-- =================== MODAL 1: ARCADIA APP STORE =================== -->
   <div id="modal-store" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
     <div class="modal-panel">
       <div class="modal-header">
-        <h2 id="store-modal-title">🏪 Loja de Aplicativos Arcadia</h2>
+        <h2 id="store-modal-title">🏪 Gerenciador &amp; Loja de Aplicativos Arcadia</h2>
         <button type="button" class="modal-close-btn" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
           ✕ Fechar (ESC / B)
         </button>
@@ -203,13 +223,13 @@
           Todos do Catálogo
         </button>
         <button type="button" class="store-tab-btn" data-filter="tv" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('tv')">
-          📺 Smart TV &amp; Canais
+          📺 APKs Smart TV
         </button>
         <button type="button" class="store-tab-btn" data-filter="games" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('games')">
-          🎮 Jogos &amp; Cloud
+          🎮 Jogos &amp; Console
         </button>
         <button type="button" class="store-tab-btn" data-filter="custom" data-focusable="true" onclick="ArcadiaApp.setStoreFilter('custom')">
-          ➕ Adicionar App Próprio
+          ➕ Adicionar Pacote APK / Jogo
         </button>
       </div>
       <div id="store-body" class="modal-body"></div>
@@ -220,29 +240,26 @@
   <div id="modal-player" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
     <div class="modal-panel">
       <div class="modal-header">
-        <h2 id="player-modal-title">🎬 <span id="player-now-playing">Arcadia Cinema Player</span></h2>
+        <h2 id="player-modal-title">🎬 <span id="player-now-playing">Arcadia Cinema Local</span></h2>
         <button type="button" class="modal-close-btn" data-focusable="true" onclick="ArcadiaApp.closeAllModals(true)">
           ✕ Fechar (ESC / B)
         </button>
       </div>
       <div class="modal-body">
         <div class="player-toolbar">
-          <button type="button" class="btn-secondary-glass" data-default-focus="true" data-focusable="true" data-yt-preset="jfKfPfyJRdk">
-            🎵 Lofi Girl 24/7
-          </button>
-          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="21X5lGlDOfg">
-            🛰️ NASA TV Live
-          </button>
-          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="LXb3EKWsInQ">
-            🌿 Demo 4K HDR Nature
-          </button>
-          <button type="button" id="player-file-btn" class="btn-purple-glow" data-focusable="true">
-            📂 Abrir Vídeo do PC (.mp4/.mkv)
+          <button type="button" id="player-file-btn" class="btn-purple-glow" data-default-focus="true" data-focusable="true">
+            📂 Abrir Vídeo do PC (.mp4 / .mkv / .webm)
           </button>
           <input type="file" id="player-file-input" accept="video/*" hidden />
+          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="jfKfPfyJRdk">
+            🎵 Lofi Girl 24/7
+          </button>
+          <button type="button" class="btn-secondary-glass" data-focusable="true" data-yt-preset="LXb3EKWsInQ">
+            🌿 Demo 4K HDR
+          </button>
         </div>
         <form id="player-url-form" class="player-url-form" style="margin-bottom: 1rem;">
-          <input type="text" id="player-url-input" data-focusable="true" placeholder="Cole um link do YouTube ou URL direta de vídeo (.mp4 / .webm)..." />
+          <input type="text" id="player-url-input" data-focusable="true" placeholder="Ou cole URL direta de vídeo (.mp4 / .webm)..." />
           <button type="submit" class="btn-primary-glow" data-focusable="true">▶ Reproduzir</button>
         </form>
         <div id="player-stage" class="player-stage"></div>
@@ -273,6 +290,7 @@
 
   <script src="/js/audio.js"></script>
   <script src="/js/catalog.js"></script>
+  <script src="/js/bridge.js"></script>
   <script src="/js/player.js"></script>
   <script src="/js/input.js"></script>
   <script src="/js/app.js"></script>

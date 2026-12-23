@@ -937,3 +937,130 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =================== NATIVE ANDROID BRIDGE & MODAL UI ==================== */
+.bridge-btn {
+  cursor: pointer;
+}
+
+.bridge-btn.bridge-ready {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(22, 163, 74, 0.14);
+}
+
+.bridge-btn.bridge-ready .status-dot {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.bridge-btn.bridge-warn {
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(202, 138, 4, 0.14);
+}
+
+.bridge-btn.bridge-warn .status-dot {
+  background: #facc15;
+  box-shadow: 0 0 8px #facc15;
+}
+
+.badge-ready {
+  background: rgba(22, 163, 74, 0.85) !important;
+  border-color: rgba(134, 239, 172, 0.6) !important;
+  color: #ffffff !important;
+}
+
+.android-status-card {
+  padding: 1.15rem 1.35rem;
+  border-radius: 16px;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.android-status-card strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.android-status-card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.android-status-card.ok {
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+.android-status-card.warn {
+  background: rgba(202, 138, 4, 0.16);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+
+.android-status-card.offline {
+  background: linear-gradient(120deg, rgba(168, 85, 247, 0.18), rgba(0, 210, 255, 0.14));
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.ps-command-box {
+  background: rgba(5, 8, 16, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.ps-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.55rem;
+}
+
+.ps-code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ps-code-row code {
+  flex: 1;
+  min-width: 240px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: 0.88rem;
+  color: #67e8f9;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.android-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.android-tool-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.15rem;
+}
+
+.android-tool-card h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.3rem;
+}
+
+.android-tool-card p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}

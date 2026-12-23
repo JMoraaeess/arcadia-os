@@ -1,10 +1,11 @@
-const CACHE_NAME = 'arcadia-os-v1';
+const CACHE_NAME = 'arcadia-os-v2';
 const ASSETS = [
   '/',
   '/index.html',
   '/css/styles.css',
   '/js/audio.js',
   '/js/catalog.js',
+  '/js/bridge.js',
   '/js/player.js',
   '/js/input.js',
   '/js/app.js',
@@ -28,6 +29,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Never intercept local Android Bridge API requests
+  if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') return;
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
