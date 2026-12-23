@@ -16,3 +16,8 @@ tmp/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Vercel
+.vercel/
+
+.vercel

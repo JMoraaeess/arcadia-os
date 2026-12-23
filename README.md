@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://arcadia-os.vercel.app"><strong>🌐 Acessar Arcadia OS Ao Vivo: https://arcadia-os.vercel.app</strong></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Platform-Web%20PWA%20%7C%20Windows%20%7C%20Linux-00d2ff" alt="Platform" />
   <img src="https://img.shields.io/badge/Input-Gamepad%20%7C%20TV%20Remote%20%7C%20Keyboard-a855f7" alt="Input" />
   <img src="https://img.shields.io/badge/Deploy-Vercel%20Ready-black" alt="Vercel" />
